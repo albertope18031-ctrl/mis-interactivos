@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caso de Estudio: El Banquero Silencioso [v2]</title>
+
+    <style>
+        /* ---------- Terminal forense: Caso del Banquero Silencioso v2 ---------- */
+        :root {
+            --bg: #1a1a1a;
+            --phosphor: #00FF41;
+            --ph-dark: #007F20;
+            --ph-bright: #66FF99;
+            --mono: 'Courier New', monospace;
+            --speed-fast: 0.2s;
+            --speed-med: 0.5s;
+        }
+
+        body {
+            background: var(--bg);
+            font-family: var(--mono);
+            color: var(--phosphor);
+            margin: 0;
+            padding: 2rem;
+            display: grid;
+            place-items: center;
+            min-height: 100vh;
+        }
+
+        /* Contenedor principal */
+        #contenedor-caso-estudio {
+            max-width: 720px;
+            width: 100%;
+            border: 1px solid var(--ph-dark);
+            box-shadow: 0 0 15px rgba(0, 255, 65, 0.1);
+        }
+
+        /* --- Animaciones --- */
+        @keyframes pulse {
+            0% { border-color: var(--phosphor); box-shadow: 0 0 5px rgba(0, 255, 65, 0.2); }
+            50% { border-color: var(--ph-dark); box-shadow: none; }
+            100% { border-color: var(--phosphor); box-shadow: 0 0 5px rgba(0, 255, 65, 0.2); }
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        /* Disparador (botón) */
+        #disparador-caso {
+            width: 100%;
+            background: transparent;
+            border: 1px solid var(--phosphor);
+            color: var(--phosphor);
+            text-align: left;
+            padding: 1rem 1.25rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all var(--speed-fast) ease;
+            animation: pulse 4s linear infinite;
+        }
+
+        #disparador-caso:hover,
+        #disparador-caso:focus {
+            border-color: var(--ph-bright);
+            background: var(--ph-dark);
+            box-shadow: 0 0 10px rgba(0, 255, 65, 0.4);
+            animation-duration: 1s; /* Acelera el pulso en hover */
+        }
+
+        #disparador-caso h2 {
+            margin: 0;
+            font-size: 1.1rem;
+            font-weight: 400;
+        }
+
+        #icono-expansor {
+            font-size: 1.5rem;
+            transition: transform var(--speed-med) cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        #disparador-caso.activo #icono-expansor {
+            transform: rotate(135deg);
+        }
+
+        /* Cuerpo colapsable */
+        #contenido-caso {
+            overflow: hidden;
+            padding: 0 1.25rem;
+            transition: max-height var(--speed-med) ease-in-out, 
+                        opacity var(--speed-med) ease-in-out,
+                        padding var(--speed-med) ease-in-out;
+        }
+
+        #contenido-caso.oculto {
+            max-height: 0;
+            opacity: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+
+        #contenido-caso.visible {
+            max-height: 500px;
+            opacity: 1;
+            padding-top: 1.25rem;
+            padding-bottom: 1.25rem;
+        }
+
+        /* Párrafo con efecto typewriter */
+        #parrafo-caso {
+            margin: 0;
+            line-height: 1.6;
+            color: var(--phosphor);
+        }
+
+        /* Cursor para el efecto typewriter */
+        .typing-cursor::after {
+            content: '█';
+            animation: blink 1s step-end infinite;
+            margin-left: 0.25em;
+            color: var(--phosphor);
+        }
+    </style>
+<style type="text/css">
+.grande { font-size: 60px; }
+</style>
+<script>
+// Escribir aqui el código Javascript
+</script>
+</head>
+<body>
+
+    <div id="contenedor-caso-estudio" class="terminal-forense">
+
+        <button id="disparador-caso" aria-expanded="true" aria-controls="contenido-caso" type="button" class="activo">
+            <h2>// CASO: EL BANQUERO SILENCIOSO</h2>
+            <span id="icono-expansor" aria-hidden="true">+</span>
+        </button>
+
+        <div id="contenido-caso" class="visible">
+            <p id="parrafo-caso" class="">Thorne no resolvió el caso de malversación del First National buscando transacciones fantasma. Eso era para novatos. En su lugar, encontró algo mucho más siniestro: la perfección. Durante tres meses, los libros del banco estaban perfectamente equilibrados, día tras día, sin la más mínima desviación estadística. Una anomalía matemática. Un silencio demasiado ruidoso. El ladrón no estaba robando dinero, estaba usando un algoritmo para “armonizar” los decimales de miles de transacciones, un goteo invisible que sumaba millones. Thorne no buscó el error humano; buscó la firma de la máquina. Y la encontró.</p>
+        </div>
+
+    </div>
+
+    <audio id="sonido-tecla" src="data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA" preload="auto"></audio>
+
+    <script>
+        const inicializarCasoEstudio = () => {
+            // --- Referencias a elementos del DOM ---
+            const disparador = document.getElementById('disparador-caso');
+            const contenido = document.getElementById('contenido-caso');
+            const parrafo = document.getElementById('parrafo-caso');
+            const sonidoTecla = document.getElementById('sonido-tecla');
+
+            if (!disparador || !contenido || !parrafo || !sonidoTecla) return;
+
+            // --- Texto original y estado ---
+            const textoOriginal = `Thorne no resolvió el caso de malversación del First National buscando transacciones fantasma. Eso era para novatos. En su lugar, encontró algo mucho más siniestro: la perfección. Durante tres meses, los libros del banco estaban perfectamente equilibrados, día tras día, sin la más mínima desviación estadística. Una anomalía matemática. Un silencio demasiado ruidoso. El ladrón no estaba robando dinero, estaba usando un algoritmo para “armonizar” los decimales de miles de transacciones, un goteo invisible que sumaba millones. Thorne no buscó el error humano; buscó la firma de la máquina. Y la encontró.`;
+            let typewriterInterval; // Variable para controlar el intervalo del typewriter
+
+            // --- Función Typewriter ---
+            const efectoTypewriter = (elemento, texto) => {
+                let i = 0;
+                elemento.innerHTML = ''; // Limpiar el contenido previo
+                elemento.classList.add('typing-cursor'); // Añadir cursor
+
+                // Detener cualquier animación de escritura anterior
+                clearInterval(typewriterInterval);
+
+                typewriterInterval = setInterval(() => {
+                    if (i < texto.length) {
+                        elemento.textContent += texto.charAt(i);
+                        i++;
+                    } else {
+                        clearInterval(typewriterInterval);
+                        elemento.classList.remove('typing-cursor'); // Quitar cursor al final
+                    }
+                }, 25); // Velocidad de escritura en milisegundos
+            };
+
+            // --- Manejador de Clic ---
+            disparador.addEventListener('click', () => {
+                // Reproducir sonido
+                sonidoTecla.currentTime = 0;
+                sonidoTecla.play();
+
+                const abierto = disparador.getAttribute('aria-expanded') === 'true';
+
+                // Invertir estado ARIA
+                disparador.setAttribute('aria-expanded', String(!abierto));
+
+                // Alternar clases visuales
+                disparador.classList.toggle('activo', !abierto);
+                contenido.classList.toggle('visible', !abierto);
+                contenido.classList.toggle('oculto', abierto);
+
+                if (!abierto) {
+                    // Si se está abriendo, iniciar el efecto de escritura
+                    efectoTypewriter(parrafo, textoOriginal);
+                } else {
+                    // Si se está cerrando, detener y limpiar
+                    clearInterval(typewriterInterval);
+                    parrafo.innerHTML = '';
+                }
+            });
+        };
+
+        // --- Arranque seguro del script ---
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', inicializarCasoEstudio);
+        } else {
+            inicializarCasoEstudio();
+        }
+    </script>
+
+
+</body></html>
